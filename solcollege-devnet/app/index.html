@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix order book on Devnet · Sol.College</title>
+<meta name="description" content="Trade on Sol.College's own Devnet deployment of Phoenix, Ellipsis Labs' fully on-chain central limit order book: swap, request a seat, place, reduce and cancel limit orders, and withdraw.">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<main class="wrap">
+  <header class="center">
+    <h1>Phoenix order book on Devnet</h1>
+    <p class="sub">Ellipsis Labs' on-chain limit order book, deployed by Sol.College on Solana Devnet. <a href="/explore/phoenix-v1/">Read the lesson</a></p>
+  </header>
+  <section class="card">
+    <h2>SOL / scUSDC market</h2>
+    <dl class="grid">
+      <dt>Best bid</dt><dd data-testid="best-bid" class="mono">loading…</dd>
+      <dt>Best ask</dt><dd data-testid="best-ask" class="mono">…</dd>
+      <dt>Spread</dt><dd data-testid="spread" class="mono">…</dd>
+      <dt>Taker fee</dt><dd data-testid="fee" class="mono">…</dd>
+      <dt>Tick · lot</dt><dd class="mono">0.01 scUSDC · 0.001 SOL</dd>
+      <dt>Seats taken</dt><dd data-testid="seats" class="mono">…</dd>
+    </dl>
+    <table class="book" aria-label="Order book">
+      <thead><tr><th>Price</th><th>SOL</th><th>Side</th></tr></thead>
+      <tbody id="book" data-testid="book"></tbody>
+    </table>
+    <p class="small break">Program <a id="prog-link" class="mono"></a> · market <a id="market-link" class="mono"></a></p>
+  </section>
+  <section class="card" id="wallet-card">
+    <div id="connect-area" class="center"><button id="connect" class="btn">Connect Wallet</button><div id="wallet-list" class="list" hidden></div></div>
+    <div id="account" hidden>
+      <dl class="grid"><dt>Wallet</dt><dd class="mono break" data-testid="wallet"></dd><dt>SOL</dt><dd class="mono" data-testid="bal-sol"></dd><dt>scUSDC</dt><dd class="mono" data-testid="bal-usdc"></dd></dl>
+      <p class="small">Needs Devnet SOL: <a href="https://faucet.solana.com" target="_blank" rel="noopener">faucet.solana.com</a>. Get scUSDC by selling SOL below.</p>
+    </div>
+  </section>
+  <section class="card" id="swap-card" hidden>
+    <h2>1 · Swap (immediate or cancel)</h2>
+    <div class="seg" role="group" aria-label="Swap direction">
+      <button id="dir-sell" class="segbtn on">Sell SOL</button><button id="dir-buy" class="segbtn">Buy SOL</button>
+    </div>
+    <label class="field"><span id="swap-unit">You pay (SOL)</span><input id="swap-amt" aria-label="Swap amount" inputmode="decimal" placeholder="e.g. 0.1" autocomplete="off"></label>
+    <p class="small" data-testid="quote" id="quote">Enter an amount to see the fill against the book.</p>
+    <button id="swap" class="btn wide">Swap (1% max slippage)</button>
+  </section>
+  <section class="card" id="seat-card" hidden>
+    <h2>2 · Your seat</h2>
+    <p class="small">Resting orders need an approved seat on this market. Swaps don't. The Sol.College market authority approves new seat requests automatically from GitHub Actions, usually within 15 to 30 minutes.</p>
+    <p class="mono" data-testid="seat-status" id="seat-status">…</p>
+    <button id="request-seat" class="btn wide" hidden>Request a seat</button>
+  </section>
+  <section class="card" id="order-card" hidden>
+    <h2>3 · Limit order</h2>
+    <div class="seg" role="group" aria-label="Order side">
+      <button id="side-bid" class="segbtn on">Bid (buy SOL)</button><button id="side-ask" class="segbtn">Ask (sell SOL)</button>
+    </div>
+    <label class="field"><span>Price (scUSDC per SOL)</span><input id="lo-price" aria-label="Limit price" inputmode="decimal" placeholder="e.g. 146.25" autocomplete="off"></label>
+    <label class="field"><span>Size (SOL)</span><input id="lo-size" aria-label="Limit size" inputmode="decimal" placeholder="e.g. 0.05" autocomplete="off"></label>
+    <label class="check"><input type="checkbox" id="lo-post"> Post only (reject if it would trade now)</label>
+    <p class="small" id="lo-quote" data-testid="lo-quote">Enter a price and a size.</p>
+    <button id="place" class="btn wide">Place limit order</button>
+    <h3>Your open orders</h3>
+    <div id="orders" data-testid="orders"><p class="small">No open orders.</p></div>
+    <button id="cancel-all" class="btn alt wide">Cancel all orders</button>
+  </section>
+  <section class="card" id="funds-card" hidden>
+    <h2>4 · Funds held by the market</h2>
+    <p class="small">Fills against your resting orders and cancelled orders leave tokens in your seat's balance on the market. Withdraw sends them back to your wallet.</p>
+    <dl class="grid"><dt>SOL free · locked</dt><dd class="mono" data-testid="free-sol">…</dd><dt>scUSDC free · locked</dt><dd class="mono" data-testid="free-usdc">…</dd></dl>
+    <button id="withdraw" class="btn wide">Withdraw free funds</button>
+  </section>
+  <section class="card"><h2>Status</h2><p data-testid="status" id="status" class="break small">Ready.</p></section>
+  <footer class="center small">Devnet only. Instructions are built with the generated builders in @ellipsis-labs/phoenix-sdk 2.0.3 against Sol.College's program id, and the book is decoded from the market account. Source: <a href="https://github.com/Blockchains/phoenix-v1/tree/sol-college-devnet/solcollege-devnet">Blockchains/phoenix-v1</a>.</footer>
+</main>
+<script type="module" src="/src/main.ts"><\/script>
+</body>
+</html>

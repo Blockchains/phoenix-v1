@@ -1,0 +1,24 @@
+{
+ "program": "BpRQBE5zcFpFCh6DzSbeJerj3YzQav86dUtyWrPYbFym",
+ "logAuthority": "2xEPHXwoaKsfX7hh75rX2UP46WFUS93geAXcxBVEb2aQ",
+ "market": "58esNamVq5WCr3XiJhpT3JvKGfWYqA7exL2vW6CG1tNN",
+ "baseMint": "So11111111111111111111111111111111111111112",
+ "quoteMint": "8i2keWjdoHm1ZHzSqkrSXUHxRW1nxmhQZEitnmBAz5hb",
+ "baseVault": "HK7FjEjtSXYzHu7hZVN6nri5iZBLKtCrrCJbPscQ4XTU",
+ "quoteVault": "8LTZXy1agm3n6xc6dcpXK3LVtZ15UuP9eaHXh5Rq4p9A",
+ "marketAuthority": "G3aPkKeH2usJM3M3Fa3RFfJF7oet79L3bzsw7SEZvV7g",
+ "feeCollector": "BP1uwSaTHXvgN8sPQJgaor6iBoT3KYjnZNnkvJr71zDv",
+ "marketMaker": "Gixe5af16RtSSSnThVkZWy8tjoHiB2sHkinq2AERJaH5",
+ "trader1": "GLK2tnwwDiqrXQGp3Qvx3kVHXefWTqnVeQ1goBUatfur",
+ "uiTester": "4LhhWJvhvfsKwvmPK3S4BtRNVCDsvzrSMcYtFgXmLgz5",
+ "params": {
+  "bidsSize": 512,
+  "asksSize": 512,
+  "numSeats": 128,
+  "numQuoteLotsPerQuoteUnit": 100000,
+  "tickSizeInQuoteLotsPerBaseUnit": 1000,
+  "numBaseLotsPerBaseUnit": 1000,
+  "takerFeeBps": 10,
+  "feeCollector": "BP1uwSaTHXvgN8sPQJgaor6iBoT3KYjnZNnkvJr71zDv"
+ }
+}

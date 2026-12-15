@@ -54,7 +54,12 @@ security_txt! {
     auditors: "contact@osec.io"
 }
 
+#[cfg(not(feature = "solcollege-devnet"))]
 declare_id!("PhoeNiXZ8ByJGLkxNfZRnkUfjvmuYqLR89jjFHGqdXY");
+
+// Sol.College devnet deployment: only the program id (and the log authority PDA below) differ.
+#[cfg(feature = "solcollege-devnet")]
+declare_id!("BpRQBE5zcFpFCh6DzSbeJerj3YzQav86dUtyWrPYbFym");
 
 /// This is a static PDA with seeds: [b"log"]
 /// If the program id changes, this will also need to be updated
@@ -66,9 +71,17 @@ pub mod phoenix_log_authority {
     // This creates a static PDA with seeds: [b"log"]
     // The address of the PDA is 7aDTsspkQNGKmrexAN7FLx9oxU3iPczSSvHNggyuqYkR
     // The bump seed is stored in a variable called bump()
+    #[cfg(not(feature = "solcollege-devnet"))]
     declare_pda!(
         "7aDTsspkQNGKmrexAN7FLx9oxU3iPczSSvHNggyuqYkR",
         "PhoeNiXZ8ByJGLkxNfZRnkUfjvmuYqLR89jjFHGqdXY",
+        "log"
+    );
+
+    #[cfg(feature = "solcollege-devnet")]
+    declare_pda!(
+        "2xEPHXwoaKsfX7hh75rX2UP46WFUS93geAXcxBVEb2aQ",
+        "BpRQBE5zcFpFCh6DzSbeJerj3YzQav86dUtyWrPYbFym",
         "log"
     );
 
